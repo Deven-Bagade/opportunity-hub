@@ -5,6 +5,7 @@ import { db } from "../firebase";
 import { Logo } from "../components/ListingCard";
 import { trackClick, trackListingView } from "../lib/analytics";
 import { deadlineText, factsFor, formatDate, isExpired, payLabel, typeLabel } from "../lib/constants";
+import { buildListingSchema, clearDynamicJsonLd, setPageSEO } from "../lib/seo";
 import { useAuth } from "../AuthContext";
 
 export default function ListingDetail() {
@@ -22,6 +23,30 @@ export default function ListingDetail() {
     if (l && !loading && !isAdmin) trackListingView(l);
   }, [l, loading, isAdmin]);
 
+  // Dynamic SEO + Google JobPosting / Event JSON-LD
+  useEffect(() => {
+    if (!l) return;
+    const url = `${window.location.origin}/listing/${l.id}`;
+    const summary = [
+      l.company && `${l.company} is hiring for ${l.title}`,
+      l.location && `in ${l.location}`,
+      l.mode && `(${l.mode})`,
+      l.pay && `— ${l.pay}`,
+      l.deadline && `Apply before ${formatDate(l.deadline)}.`,
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    setPageSEO({
+      title: `${l.title} at ${l.company} — OpportunityHub`,
+      description: (l.description ? `${summary} ${l.description}` : summary).slice(0, 155),
+      url,
+      jsonLd: buildListingSchema(l, url),
+    });
+
+    return () => clearDynamicJsonLd();
+  }, [l]);
+
   if (l === undefined) return <div className="card skeleton tall" />;
   if (l === null)
     return (
@@ -29,6 +54,7 @@ export default function ListingDetail() {
     );
 
   const expired = isExpired(l);
+  const tagList = l.tags?.length ? l.tags : l.skills || [];
   const facts = [
     l.pay && [payLabel(l.type), l.pay],
     ["Deadline", l.deadline ? `${formatDate(l.deadline)} (${deadlineText(l.deadline)})` : "Open until filled"],
@@ -46,7 +72,7 @@ export default function ListingDetail() {
         <Logo l={l} />
         <div><h1>{l.title}</h1><div className="muted">{l.company}</div></div>
       </div>
-      {!!l.tags?.length && <div className="tags">{l.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>}
+      {!!tagList.length && <div className="tags">{tagList.map((t) => <span key={t} className="tag">{t}</span>)}</div>}
       <dl className="facts">
         {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
