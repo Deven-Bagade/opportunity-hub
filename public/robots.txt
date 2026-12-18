@@ -18,3 +18,5 @@ Allow: /
 
 User-agent: ClaudeBot
 Allow: /
+
+Sitemap: https://opportunity-hub.devenbofficial.workers.dev/sitemap.xml
