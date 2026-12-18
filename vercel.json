@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/llms.txt",
+      "destination": "/api/listings?format=text"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/((?!api/|assets/|robots\\.txt|llms\\.txt).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
