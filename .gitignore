@@ -5,3 +5,4 @@ dist
 .env.example
 serviceAccountKey.json
 .vercel
+git
