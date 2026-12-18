@@ -37,7 +37,7 @@ export default function App() {
         </Routes>
       </main>
       <footer className="foot">
-        <div className="wrap">OpportunityHub collects listings from other portals. Always confirm details on the original page before applying.</div>
+        <div className="wrap">Career Ocean collects listings from other portals. Always confirm details on the original page before applying.</div>
       </footer>
     </>
   );

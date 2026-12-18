@@ -38,7 +38,7 @@ export default function ListingDetail() {
       .join(" ");
 
     setPageSEO({
-      title: `${l.title} at ${l.company} — OpportunityHub`,
+      title: `${l.title} at ${l.company} — Career Ocean`,
       description: (l.description ? `${summary} ${l.description}` : summary).slice(0, 155),
       url,
       jsonLd: buildListingSchema(l, url),

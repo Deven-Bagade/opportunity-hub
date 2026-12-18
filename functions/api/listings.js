@@ -69,7 +69,7 @@ export async function onRequestGet(context) {
     }
 
     const lines = [
-      "# OpportunityHub — Live Opportunities Directory",
+      "# Career Ocean — Live Opportunities Directory",
       `Website: ${origin}`,
       `Total active listings: ${listings.length}`,
       `JSON API: ${origin}/api/listings?format=json`,

@@ -75,7 +75,7 @@ export default async function handler(req, res) {
 
     // Default: Clean Markdown/plain-text format optimized for ChatGPT & Gemini
     const lines = [
-      "# OpportunityHub — Live Opportunities Directory",
+      "# Career Ocean — Live Opportunities Directory",
       `Total active listings: ${listings.length}`,
       `JSON API: /api/listings?format=json`,
       `Filter examples: /api/listings?type=job | /api/listings?type=internship | /api/listings?type=hackathon`,
